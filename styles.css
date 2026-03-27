@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css?family=Russo+One");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* border: 1px solid green; */
+}
+
+:root {
+  --bg: #0f0f1a;
+  --container: #1a1b2e;
+  --pad: #2a2b45;
+  --accent: #a855f7;
+  --text: #e5e7eb;
+  --switch-bg: #3b3b5c;
+  --switch: #a855f7;
+  --glow: #c084fc;
+  --fnt1: Russo One, sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: var(--fnt1);
+  font-size: 1rem;
+}
+
+#root {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg);
+}
+
+#drum-machine {
+  padding: 25px 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 6px solid var(--accent);
+  background-color: var(--container);
+  color: var(--text);
+}
+
+.pad-bank {
+  width: 300px;
+  height: 240px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  justify-content: center;
+  align-content: center;
+  gap: 6px;
+}
+
+.drum-pad {
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fnt1);
+  font-size: 1rem;
+  background-color: var(--pad);
+  color: var(--text);
+  box-shadow: 2px 2px 6px var(--glow);
+}
+
+.drum-pad.active {
+  transform: translateY(2px);
+  background-color: var(--accent);
+}
+
+.drum-pad:active .drum-key {
+  display: block;
+  transform: translateY(4px);
+}
+
+.inactive .active {
+  background-color: var(--pad);
+  box-shadow: 0px 0px 6px var(--glow);
+}
+
+.controls {
+  width: 260px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.control-switch,
+.volume-input {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.control-switch input[type="checkbox"] {
+  appearance: none;
+  width: 60px;
+  height: 25px;
+  padding: 3px;
+  display: flex;
+  background-color: var(--switch-bg);
+}
+
+.control-switch input[type="checkbox"]::before {
+  content: "";
+  width: 50%;
+  height: 100%;
+  display: block;
+  background-color: var(--switch);
+  transition: transform 0.3s ease;
+}
+
+.control-switch input[type="checkbox"]:checked::before {
+  transform: translateX(100%);
+}
+
+#display {
+  width: 80%;
+  aspect-ratio: 4/1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+  background-color: var(--pad);
+}
+
+.volume-input {
+  width: 100%;
+}
+
+.volume-input input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  margin-top: 10px;
+  background-color: var(--glow);
+}
+
+.volume-input input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 25px;
+  background-color: var(--switch);
+}
+
+.volume-input input[type="range"]::-ms-thumb {
+  appearance: none;
+  width: 10px;
+  height: 25px;
+  background-color: var(--switch);
+}
+
+.drum-pad,
+.control-switch input[type="checkbox"],
+.volume-input input[type="range"] {
+  cursor: pointer;
+}
+
+.drum-pad:focus,
+.control-switch input[type="checkbox"]:focus,
+.volume-input input[type="range"]:focus {
+  border: none;
+  outline: none;
+}
+
+@media screen and (max-width: 670px) {
+  #drum-machine {
+    width: 670px;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .pad-bank {
+    width: 330px;
+    height: 270px;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  #drum-machine {
+    width: 400px;
+    gap: 20px;
+  }
+
+  .pad-bank {
+    width: 240px;
+    height: 180px;
+    gap: 5px;
+  }
+
+  body,
+  .drum-pad {
+    font-size: 0.7rem;
+  }
+}
